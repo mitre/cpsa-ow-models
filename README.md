@@ -5,6 +5,16 @@ cryptographic protocol development tasks with the Cryptographic Protocol Shapes
 Analyzer (CPSA). It includes code to reproduce the results in our technical paper,
 *Large Language Models to Improve Cryptographic Protocols*.
 
+## Related repositories
+
+These three repositories accompany *Large Language Models to Improve Cryptographic Protocols*:
+
+| Repository | Contents |
+| --- | --- |
+| [cpsa-assistant](https://github.com/mitre/cpsa-assistant) | Protocol repair prompts, evaluation, dataset generation, reward, and score. |
+| [cpsa-ow-models](https://github.com/mitre/cpsa-ow-models) | GRPO and supervised fine-tuning of open-weight models, with model serving instructions. |
+| [cpsa-assistant-data](https://github.com/mitre/cpsa-assistant-data) | SQLite datasets: Seeds, payload augmentations, and interleaving augmentations. |
+
 ## Notice
 
 This was produced for the U.S. Government under Basic Contract No.
@@ -28,9 +38,15 @@ to let us know where this software is being used.
 
 ## Getting started
 
-Run the commands below from the repository root on a CUDA-capable NVIDIA GPU host with `uv` and Git installed. Clone the `cpsa-assistant` repository into a `cpsa-assistant/` subfolder before running setup. Its Python import package is `cpsa_assistant`.
+Run the commands below from the repository root on a CUDA-capable NVIDIA GPU host with `uv` and Git installed. Clone [cpsa-assistant](https://github.com/mitre/cpsa-assistant) into a `cpsa-assistant/` subfolder before running setup:
 
-Obtain the datasets and configure their paths following the `cpsa-assistant` documentation. Both GRPO scripts select the `payloadaugs` dataset, and both SFT scripts select `interleavings`. All four use the `ESG` prompt specification. These selections are defined in each script's `experiment_info`.
+```bash
+git clone https://github.com/mitre/cpsa-assistant.git cpsa-assistant
+```
+
+Its Python import package is `cpsa_assistant`.
+
+Obtain Seeds, payload augmentations, and interleaving augmentations from [cpsa-assistant-data](https://github.com/mitre/cpsa-assistant-data). Both augmentation datasets are derived from the seed protocols. Configure their paths following the [CPSA Assistant database instructions](https://github.com/mitre/cpsa-assistant#database-configuration). Both GRPO scripts select the `payloadaugs` dataset, and both SFT scripts select `interleavings`. All four use the `ESG` prompt specification. These selections are defined in each script's `experiment_info`.
 
 Choose one of the workflows below. Each setup script creates a separate Python 3.12 virtual environment, installs its training requirements with CUDA-enabled PyTorch, and installs `cpsa-assistant` as an editable package. Run setup once, use `--help` to inspect options, then launch the corresponding run script.
 
