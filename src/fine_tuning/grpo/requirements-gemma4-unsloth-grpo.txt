@@ -1,0 +1,38 @@
+# © 2026 The MITRE Corporation. All Rights Reserved.
+
+# Experimental Gemma 4 GRPO stack for the Transformers 5.5.2 checkpointing fix.
+# Keep the released stack in requirements-gemma4-unsloth-grpo.txt available.
+# Unsloth comes from the unmerged cap-lift PR at a fixed commit:
+# https://github.com/unslothai/unsloth/pull/11016
+#
+# On the GPU server, create a separate Python 3.12 environment and install
+# the same CUDA-enabled PyTorch family as the earlier GPU run before this file:
+#   uv venv .venv-gemma4-grpo-checkpointing --python 3.12
+#   uv pip install --python .venv-gemma4-grpo-checkpointing/bin/python \
+#       'torch==2.11.0+cu130' 'torchvision==0.26.0+cu130' --torch-backend=cu130
+#   uv pip install --python .venv-gemma4-grpo-checkpointing/bin/python -r \
+#       src/fine_tuning/grpo/requirements-gemma4-unsloth-grpo-checkpointing-experimental.txt
+
+accelerate>=1.12.0
+bitsandbytes>=0.48.0
+datasets>=3.0.0
+mlflow==3.8.1
+nvidia-ml-py
+# TRL's optional judges extra is unused and pulls in incompatible llm-blender.
+numpy<2.3
+pandas>=2.3.0
+prettytable>=3.17.0
+psutil
+pydantic>=2.12.5
+rich>=14.2.0
+scipy>=1.16.0
+# MLflow 3.8.1 imports FallbackAsyncAdaptedQueuePool, removed in SQLAlchemy 2.1.
+sqlalchemy>=2.0,<2.1
+tolerantjson @ https://files.pythonhosted.org/packages/9f/fa/72b1ac68835b78a1dae589502de5438cfd2605ce4b51f1e987e36081d2b9/tolerantjson-1.0.0-py3-none-any.whl#sha256=7c9a62b42981db590c65929381fb00032da533461c554be608d5541e957cd830
+transformers==5.5.2
+trl==0.24.0
+typer>=0.27.1
+unsloth_zoo==2026.9.7
+unsloth[huggingface] @ git+https://github.com/unslothai/unsloth.git@0d5f4c7cbe53db0e97ac5b9a2069a36c9c0b4872
+weave
+zss>=1.2.0

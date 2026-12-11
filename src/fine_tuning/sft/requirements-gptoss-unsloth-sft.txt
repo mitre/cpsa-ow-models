@@ -1,0 +1,40 @@
+# © 2026 The MITRE Corporation. All Rights Reserved.
+
+# Independent Python 3.12 CUDA environment for gptoss-sft-cpsa.py.
+# These requirements match the GPT-OSS GRPO stack and do not include the Gemma
+# environment or the root project's dependency pins. Install cpsa-assistant separately
+# with --no-deps, as in the setup script.
+#
+# On the CUDA host, from the repository root:
+#   bash scripts/setup_gptoss_unsloth_sft.sh
+#   bash scripts/run_gptoss_unsloth_sft.sh
+# The setup resolves torch==2.11.0+cu130 and torchvision==0.26.0+cu130
+# together with these requirements so subsequent resolution cannot replace them.
+
+accelerate>=1.12.0
+bitsandbytes>=0.48.0
+datasets>=3.0.0
+mlflow==3.8.1
+nvidia-ml-py
+# MergeKit and llm-blender are omitted; this recipe does not use their extras.
+numpy<2.3
+pandas>=2.3.0
+prettytable>=3.17.0
+psutil
+pydantic>=2.12.5
+rich>=14.2.0
+scipy>=1.16.0
+# MLflow 3.8.1 imports a SQLAlchemy symbol removed in 2.1.
+sqlalchemy>=2.0,<2.1
+tolerantjson @ https://files.pythonhosted.org/packages/9f/fa/72b1ac68835b78a1dae589502de5438cfd2605ce4b51f1e987e36081d2b9/tolerantjson-1.0.0-py3-none-any.whl#sha256=7c9a62b42981db590c65929381fb00032da533461c554be608d5541e957cd830
+# Unsloth 2026.8.10 supports Transformers through 5.5.0. GPT-OSS does not
+# need Gemma 4's 5.5.2-only KV-sharing fix, so pin to the latest compatible
+# release rather than inheriting the Gemma-specific constraint.
+transformers==5.5.0
+trl==0.24.0
+typer>=0.27.1
+unsloth==2026.8.10
+# Keep the supporting patches on the same release as Unsloth.
+unsloth_zoo==2026.8.10
+weave
+zss>=1.2.0
